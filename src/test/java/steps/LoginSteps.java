@@ -10,6 +10,7 @@ import org.testng.Assert;
 import pages.dashboard.ProductPage;
 import pages.login.LoginPage;
 import utils.ScreenshotUtil;
+import io.qameta.allure.Step;
 
 public class LoginSteps {
 
@@ -18,33 +19,61 @@ public class LoginSteps {
 
 
     @Given("User is on the Login Page")
+    @Step("User is on the Login Page")
     public void navigateLoginPage(){
         loginPage = new LoginPage(DriverManager.getDriver());
         ScreenshotUtil.capture("Opening Apps");
         loginPage.navigateToLogin();
     }
 
-    @When("User enters valid username {string} and valid password {string}")
+    @When("User enters username {string} and password {string}")
+    @Step("User enters username and password")
     public void enterValidCredentials(String username, String password){
-        ScreenshotUtil.capture("Login Page Loaded");
         loginPage.inputCredentials(username, password);
-        ScreenshotUtil.capture("Entered Valid Credentials");
     }
 
     @And("User clicks on the Login button")
+    @Step("User clicks on the Login button")
     public void clickLoginButton(){
         loginPage.clickLoginButton();
         ScreenshotUtil.capture("Clicked on Login Button");
     }
 
     @Then("User should be redirected to the Product Page")
+    @Step("User should be redirected to the Product Page")
     public void verifyRedirectionToProductPage(){
         productPage = new ProductPage(DriverManager.getDriver());
-//        assert productPage.isProductTitleDisplayed();
         Assert.assertTrue(
                 productPage.isProductTitleDisplayed(),
                 "Product title is not displayed, login might have failed."
         );
         ScreenshotUtil.capture("Verified Redirection to Product Page");
+    }
+
+    @Then("User should see an error message {string}")
+    @Step("User should see an error message")
+    public void verifyLoginErrorMessage(String errorMessage){
+        Assert.assertTrue(
+                loginPage.isLoginErrorDisplayed(),
+                "Login error message is not displayed."
+        );
+        ScreenshotUtil.capture("Verified Login Error Message");
+
+        Assert.assertTrue(
+                loginPage.isLoginErrorMessageCorrect(errorMessage), errorMessage
+        );
+    }
+
+    @Then("User should see an error message {string} on username field")
+    @Step("User should see an error message on username field")
+    public void verifyUsernameErrorMessage(String errorMessage) {
+        Assert.assertTrue(
+                loginPage.isLoginErrorDisplayed(),
+                "Username error message is not displayed."
+        );
+        ScreenshotUtil.capture("Verified Username Error Message");
+        Assert.assertTrue(
+                loginPage.isUsernameErrorMessageCorrect(errorMessage), errorMessage
+        );
     }
 }

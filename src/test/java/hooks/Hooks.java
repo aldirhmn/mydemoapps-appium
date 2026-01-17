@@ -6,6 +6,8 @@ import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
+import org.testng.annotations.AfterSuite;
+import utils.ScreenshotUtil;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -21,7 +23,15 @@ public class Hooks {
 
     @After
     public void afterScenario() {
-        DriverManager.quitDriver();
+
+        ScreenshotUtil.capture("Final_State");
+//        DriverManager.quitDriver();
         ScenarioContext.clear();
     }
+
+    @AfterSuite(alwaysRun = true)
+    public void tearDownSuite() {
+        DriverManager.quitDriver();
+    }
+
 }
